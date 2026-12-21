@@ -33,19 +33,21 @@ BooleanSlot >> baseSlotRead: anObject [
 
 { #category : 'code generation' }
 BooleanSlot >> emitStore: methodBuilder [
-	"generate bytecode for 'baseSlot bitAt: index put: <stackTop>'"
+	"generate bytecode for '<baseSlot> := <baseSlot> bitAt: offset put: <stackTop> asBit'.
+	The assigned boolean stays on the stack: it is the value of the assignment expression"
+
 	| tempName |
 	tempName := '0slotTempForStackManipulation'.
 	methodBuilder
-		send: #asBit;
 		addTemp: tempName;
 		storeTemp: tempName;
-		popTop;
 		pushInstVar: baseSlot index;
 		pushLiteral: offset;
 		pushTemp: tempName;
+		send: #asBit;
 		send: #bitAt:put:;
-		storeInstVar: baseSlot index
+		storeInstVar: baseSlot index;
+		popTop
 ]
 
 { #category : 'code generation' }

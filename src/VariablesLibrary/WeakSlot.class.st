@@ -22,18 +22,14 @@ Class {
 { #category : 'code generation' }
 WeakSlot >> emitStore: aMethodBuilder [
 	"generate bytecode for 'varname at: 1 put: <stackTop>'"
-	| temp |
-	temp := '0slotTempForStackManipulation'.
-	"Pop the value to store into a temp to push it back in the right order"
-	aMethodBuilder addTemp: temp.
-	aMethodBuilder storeTemp: temp.
-	aMethodBuilder popTop.
 
-	"Push the weak array into the stack, then the arguments, then send"
-	aMethodBuilder pushInstVar: index.
-	aMethodBuilder pushLiteral: 1.
-	aMethodBuilder pushTemp: temp.
-	aMethodBuilder send: #at:put:
+	self
+		emitStore: aMethodBuilder
+		pushing: [
+			aMethodBuilder
+				pushInstVar: index;
+				pushLiteral: 1 ]
+		sending: #at:put:
 ]
 
 { #category : 'code generation' }

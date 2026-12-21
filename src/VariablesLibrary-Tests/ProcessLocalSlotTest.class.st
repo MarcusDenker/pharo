@@ -77,3 +77,15 @@ ProcessLocalSlotTest >> testWriteAndReadReflective [
 	[ self assert: (slot read: object) equals: nil. ] fork.
 	self assert: (slot read: object) equals: 3
 ]
+
+{ #category : 'tests' }
+ProcessLocalSlotTest >> testValueOfAssignment [
+	"The value of an assignment expression is the assigned value"
+
+	| slot |
+	slot := #slot1 => ProcessLocalSlot.
+	aClass := self make: [ :builder | builder slots: { slot } ].
+	aClass compile: 'assign: anObject ^ slot1 := anObject'.
+
+	self assert: (aClass new perform: #assign: with: 3) equals: 3
+]

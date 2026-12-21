@@ -203,3 +203,35 @@ PropertySlotTest >> testWhichSelectorsAccessFindSlots [
 		assert: (cls whichSelectorsAccess: #slotIvar) size equals: 1;
 		assert: (cls whichSelectorsAccess: #notAnIvar) equals: #()
 ]
+
+{ #category : 'tests' }
+PropertySlotTest >> testIsReadInIsWrittenIn [
+	"The generated code only reads the base slot, but the property slot itself is written"
+
+	| slot reader writer |
+	slot := #slot1 => PropertySlot.
+	aClass := self make: [ :builder | builder slots: { slot } ].
+	self compileAccessorsFor: slot.
+	reader := aClass >> #slot1.
+	writer := aClass >> #slot1:.
+
+	self assert: (slot isReadIn: reader).
+	self deny: (slot isWrittenIn: reader).
+	self assert: (slot isAccessedIn: reader).
+
+	self deny: (slot isReadIn: writer).
+	self assert: (slot isWrittenIn: writer).
+	self assert: (slot isAccessedIn: writer)
+]
+
+{ #category : 'tests' }
+PropertySlotTest >> testValueOfAssignment [
+	"The value of an assignment expression is the assigned value"
+
+	| slot |
+	slot := #slot1 => PropertySlot.
+	aClass := self make: [ :builder | builder slots: { slot } ].
+	aClass compile: 'assign: anObject ^ slot1 := anObject'.
+
+	self assert: (aClass new perform: #assign: with: 3) equals: 3
+]

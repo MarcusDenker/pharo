@@ -62,7 +62,7 @@ LiteralVariable >> definingClass [
 
 { #category : 'printing' }
 LiteralVariable >> definitionString [
-	"Every subclass that adds state must redefine either this method or #printOn:"
+	"Every subclass that adds state must redefine either #definitionOn: or #printOn:"
 	^ self printString
 ]
 

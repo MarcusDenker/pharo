@@ -35,20 +35,12 @@ Class {
 
 { #category : 'code generation' }
 ObservableSlot >> emitStore: aMethodBuilder [
-	"generate bytecode for 'varName value: <stackTop>', make sure to preserve the stackTop"
+	"generate bytecode for 'varName value: <stackTop>'"
 
-	| temp |
-	temp := '0slotTempForStackManipulation'.
-	"We pop the value from the stack into a temp to push it back in the right order"
-	aMethodBuilder addTemp: temp.
-	aMethodBuilder storeTemp: temp.
-
-	"Push the value holder into the stack, then the value again, then send"
-	aMethodBuilder pushInstVar: index.
-	aMethodBuilder pushTemp: temp.
-	aMethodBuilder send: #value:.
-	"we have to return the value, not the valueHolder"
-	aMethodBuilder popTop
+	self
+		emitStore: aMethodBuilder
+		pushing: [ aMethodBuilder pushInstVar: index ]
+		sending: #value:
 ]
 
 { #category : 'code generation' }

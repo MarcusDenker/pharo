@@ -27,17 +27,15 @@ PropertySlot >> addAdditionalSlotsTo: slots [
 
 { #category : 'code generation' }
 PropertySlot >> emitStore: methodBuilder [
-	"generate bytecode for 'baseSlot at: 1 put: <stackTop>'"
-	| tempName |
-	tempName := '0slotTempForStackManipulation'.
-	methodBuilder
-		addTemp: tempName;
-		storeTemp: tempName;
-		popTop;
-		pushInstVar: baseSlot index;
-		pushLiteral: self name;
-		pushTemp: tempName;
-		send: #at:put:
+	"generate bytecode for '<baseSlot> at: name put: <stackTop>'"
+
+	self
+		emitStore: methodBuilder
+		pushing: [
+			methodBuilder
+				pushInstVar: baseSlot index;
+				pushLiteral: self name ]
+		sending: #at:put:
 ]
 
 { #category : 'code generation' }

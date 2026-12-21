@@ -26,17 +26,15 @@ UnlimitedInstanceVariableSlot >> addAdditionalSlotsTo: slots [
 
 { #category : 'code generation' }
 UnlimitedInstanceVariableSlot >> emitStore: methodBuilder [
-	"generate bytecode for 'baseSlot at: index put: <stackTop>'"
-	| tempName |
-	tempName := '0slotTempForStackManipulation'.
-	methodBuilder
-		addTemp: tempName;
-		storeTemp: tempName;
-		popTop;
-		pushInstVar: baseSlot index;
-		pushLiteral: offset;
-		pushTemp: tempName;
-		send: #at:put:
+	"generate bytecode for '<baseSlot> at: offset put: <stackTop>'"
+
+	self
+		emitStore: methodBuilder
+		pushing: [
+			methodBuilder
+				pushInstVar: baseSlot index;
+				pushLiteral: offset ]
+		sending: #at:put:
 ]
 
 { #category : 'code generation' }

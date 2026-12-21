@@ -84,3 +84,16 @@ BooleanSlotTest >> testExampleTwoBooleanSlotsRemoveOne [
 
 	aClass removeSlot: slot1
 ]
+
+{ #category : 'tests' }
+BooleanSlotTest >> testValueOfAssignment [
+	"The value of an assignment expression is the assigned value"
+
+	| slot |
+	slot := #slot1 => BooleanSlot.
+	aClass := self make: [ :builder | builder slots: { slot } ].
+	aClass compile: 'assign: anObject ^ slot1 := anObject'.
+
+	self assert: (aClass new perform: #assign: with: true) identicalTo: true.
+	self assert: (aClass new perform: #assign: with: false) identicalTo: false
+]

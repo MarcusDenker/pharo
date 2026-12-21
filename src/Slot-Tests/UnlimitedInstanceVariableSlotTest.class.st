@@ -52,3 +52,15 @@ UnlimitedInstanceVariableSlotTest >> testExampleTwoIvarSlots [
 	slot2 write: false to: object.
 	self deny: (slot2 read: object)
 ]
+
+{ #category : 'tests' }
+UnlimitedInstanceVariableSlotTest >> testValueOfAssignment [
+	"The value of an assignment expression is the assigned value"
+
+	| slot |
+	slot := #slot1 => UnlimitedInstanceVariableSlot.
+	aClass := self make: [ :builder | builder slots: { slot } ].
+	aClass compile: 'assign: anObject ^ slot1 := anObject'.
+
+	self assert: (aClass new perform: #assign: with: 3) equals: 3
+]

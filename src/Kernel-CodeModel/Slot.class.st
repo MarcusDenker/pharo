@@ -99,23 +99,39 @@ Slot >> definingClass: aClass [
 
 { #category : 'printing' }
 Slot >> definitionString [
-	"Every subclass that adds state must redefine either this method or #printOn:"
+	"Every subclass that adds state must redefine either #definitionOn: or #printOn:"
 	^ String streamContents: [:s | self definitionOn: s]
 ]
 
 { #category : 'code generation' }
 Slot >> emitStore: aMethodBuilder [
 	"generate bytecode to call the reflective write method of the Slot"
+
+	self
+		emitStore: aMethodBuilder
+		pushing: [
+			aMethodBuilder
+				pushReceiver;
+				pushLiteral: self ]
+		sending: #writeSlot:value:
+]
+
+{ #category : 'code generation' }
+Slot >> emitStore: aMethodBuilder pushing: aBlock sending: aSelector [
+	"Generate bytecode to store the value on the stack top by sending a message.
+	aBlock pushes the receiver and the leading arguments, the value to store is the last argument.
+	The result of the send is dropped: the assigned value stays on the stack, as it is the value of the assignment expression"
+
 	| tempName |
 	tempName := '0slotTempForStackManipulation'.
 	aMethodBuilder
 		addTemp: tempName;
-		storeTemp: tempName;
-		popTop;
-		pushReceiver;
-		pushLiteral: self;
+		storeTemp: tempName.
+	aBlock value.
+	aMethodBuilder
 		pushTemp: tempName;
-		send: #writeSlot:value:
+		send: aSelector;
+		popTop
 ]
 
 { #category : 'code generation' }
@@ -261,7 +277,7 @@ Slot >> possiblyUsingClasses [
 
 { #category : 'printing' }
 Slot >> printOn: aStream [
-	"Every subclass that adds state must redefine either this method or #definitionString"
+	"Every subclass that adds state must redefine either this method or #definitionOn:"
 	aStream
 		store: self name;
 		nextPutAll: ' => ';

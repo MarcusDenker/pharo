@@ -41,7 +41,7 @@ ClassVariable >> definitionOn: aStream [
 
 { #category : 'printing' }
 ClassVariable >> definitionString [
-	"Every subclass that adds state must redefine either this method or #printOn:"
+	"Every subclass that adds state must redefine either #definitionOn: or #printOn:"
 	^ String streamContents: [:s | self definitionOn: s]
 ]
 
@@ -133,7 +133,7 @@ ClassVariable >> possiblyUsingClasses [
 
 { #category : 'printing' }
 ClassVariable >> printOn: aStream [
-	"Every subclass that adds state must redefine either this method or #definitionString"
+	"Every subclass that adds state must redefine either this method or #definitionOn:"
 	aStream
 		store: self name;
 		nextPutAll: ' => ';

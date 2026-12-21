@@ -79,3 +79,15 @@ WeakSlotTest >> testWriteWeakSlotCompiled [
 	object slot1: 10.
 	self assert: object slot1 equals: 10
 ]
+
+{ #category : 'tests' }
+WeakSlotTest >> testValueOfAssignment [
+	"The value of an assignment expression is the assigned value"
+
+	| slot |
+	slot := #slot1 => WeakSlot.
+	aClass := self make: [ :builder | builder slots: { slot } ].
+	aClass compile: 'assign: anObject ^ slot1 := anObject'.
+
+	self assert: (aClass new perform: #assign: with: 3) equals: 3
+]

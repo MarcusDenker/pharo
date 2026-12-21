@@ -65,6 +65,7 @@ InitializedSlotTest >> testPrintOn [
 	self
 		assert: slot definitionString
 		equals: '#slot1 => InitializedSlot default: #literal'.
+	self assert: slot printString equals: slot definitionString.
 
 	"On eval, we raise an error, the ClassParser can show a nicer error in the class definition"
 	self should: [#slot1 => InitializedSlot default: 5@2] raise: Error.

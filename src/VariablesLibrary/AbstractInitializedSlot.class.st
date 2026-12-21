@@ -70,12 +70,6 @@ AbstractInitializedSlot >> hash [
 
 { #category : 'printing' }
 AbstractInitializedSlot >> printOn: aStream [
-	aStream
-		store: self class name;
-		nextPutAll: '(';
-		nextPutAll: self name;
-		nextPutAll: ', ';
-		nextPutAll: ' default: ';
-		print: default;
-		nextPutAll: ')'
+
+	self definitionOn: aStream
 ]

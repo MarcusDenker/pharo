@@ -57,12 +57,6 @@ AbstractInitializedClassVariable >> hasSameDefinitionAs: otherVariable [
 
 { #category : 'printing' }
 AbstractInitializedClassVariable >> printOn: aStream [
-	aStream
-		store: self class name;
-		nextPutAll: '(';
-		nextPutAll: self name;
-		nextPutAll: ', ';
-		nextPutAll: ' default: ';
-		print: default;
-		nextPutAll: ')'
+
+	self definitionOn: aStream
 ]

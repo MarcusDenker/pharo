@@ -32,7 +32,11 @@ FFIExternalStructureType >> basicHandle: aHandle at: index [
 
 { #category : 'private' }
 FFIExternalStructureType >> basicHandle: aHandle at: index put: value [
-	^ LibC memCopy: value getHandle to: aHandle + (index - 1) size: self externalTypeSize
+	"#+ on a ByteArray does not move an address, so memCopy:to:size: can only be used for external memory"
+	aHandle isExternalAddress
+		ifTrue: [ LibC memCopy: value getHandle to: aHandle + (index - 1) size: self externalTypeSize ]
+		ifFalse: [ aHandle structAt: index put: value getHandle length: self externalTypeSize ].
+	^ value
 ]
 
 { #category : 'callbacks' }

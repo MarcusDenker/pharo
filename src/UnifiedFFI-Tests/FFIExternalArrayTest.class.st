@@ -103,3 +103,54 @@ FFIExternalArrayTest >> testResolveType [
 	self assert: (FFIExternalArray resolveType: FFIUInt16) class equals: FFIUInt16.
 	self assert: (FFIExternalArray resolveType: String) class equals: FFIExternalString
 ]
+
+{ #category : 'helpers' }
+FFIExternalArrayTest >> withArrayOf: aType do: aBlock [
+
+	"Test arrays in image memory and in external memory"
+
+	| externalArray |
+	aBlock value: (FFIExternalArray newType: aType size: 3).
+	externalArray := FFIExternalArray externalNewType: aType size: 3.
+	[ aBlock value: externalArray ] ensure: [ externalArray free ]
+]
+
+{ #category : 'tests' }
+FFIExternalArrayTest >> testAtPutConstantHandle [
+
+	self withArrayOf: #FFIConstantHandle do: [ :array |
+		1 to: 3 do: [ :index | array at: index put: (FFIConstantHandle fromInteger: index) ].
+		self assert: (array at: 2) value equals: 2 ]
+]
+
+{ #category : 'tests' }
+FFIExternalArrayTest >> testAtPutEnumeration [
+
+	self withArrayOf: FFITestEnumeration do: [ :array |
+		array at: 2 put: FFITestEnumeration BBB.
+		self assert: (array at: 2) equals: FFITestEnumeration BBB ]
+]
+
+{ #category : 'tests' }
+FFIExternalArrayTest >> testAtPutPointerToStructure [
+
+	"As in the generated accessors, we can store the structure or its address"
+
+	| structure |
+	structure := FFITestStructure externalNew.
+	[
+	structure byte: 42.
+	self withArrayOf: 'FFITestStructure *' do: [ :array |
+		array at: 2 put: structure.
+		self assert: (FFITestStructure fromHandle: (array at: 2)) byte equals: 42.
+		array at: 3 put: structure getHandle.
+		self assert: (FFITestStructure fromHandle: (array at: 3)) byte equals: 42 ] ] ensure: [ structure free ]
+]
+
+{ #category : 'tests' }
+FFIExternalArrayTest >> testAtPutStructure [
+
+	self withArrayOf: FFITestStructure do: [ :array |
+		1 to: 3 do: [ :index | array at: index put: (FFITestStructure new byte: index; yourself) ].
+		1 to: 3 do: [ :index | self assert: (array at: index) byte equals: index ] ]
+]

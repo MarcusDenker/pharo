@@ -64,3 +64,18 @@ FFITypeArrayTest >> testExternalAtPutFloat [
 		1 to: 10 do: [ :index | self assert: (array at: index) isFloat ] ]
 	ensure: [ array free ]
 ]
+
+{ #category : 'tests' }
+FFITypeArrayTest >> testReadAndWriteEmbeddedArray [
+	"An array as element of another array or as a field"
+
+	| type bytes address |
+	type := FFITypeArrayType objectClass: (FFIArray newArrayTypeOf: #char size: 3).
+	bytes := ByteArray new: 9.
+	address := ExternalAddress allocate: 9.
+	[
+	{ bytes. address } do: [ :handle |
+		type handle: handle at: 4 put: (type objectClass fromHandle: 'ABC' asByteArray).
+		self assert: (type handle: handle at: 4) asArray equals: { $A. $B. $C } ] ] ensure: [ address free ].
+	self assert: bytes equals: #[ 0 0 0 65 66 67 0 0 0 ]
+]

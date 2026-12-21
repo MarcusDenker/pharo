@@ -220,7 +220,8 @@ FFIExternalType >> handle: aHandle at: index [
 
 { #category : 'accessing - array' }
 FFIExternalType >> handle: aHandle at: index put: value [
-	self isPointer ifTrue: [ ^ aHandle pointerAt: index put: value ].
+	"value can be an ExternalAddress or an object that has one, as in the generated accessors"
+	self isPointer ifTrue: [ ^ aHandle pointerAt: index put: value getHandle ].
 	^ self basicHandle: aHandle at: index put: value
 ]
 

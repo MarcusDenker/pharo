@@ -14,6 +14,21 @@ FFIConstantHandleType class >> naturalPointerArity [
 	^ 0
 ]
 
+{ #category : 'private' }
+FFIConstantHandleType >> basicHandle: aHandle at: index [
+	^ self objectClass fromInteger: (aHandle
+		perform: self externalType atomicSelector
+		with: index)
+]
+
+{ #category : 'private' }
+FFIConstantHandleType >> basicHandle: aHandle at: index put: value [
+	^ aHandle
+		perform: (self externalType atomicSelector , #put:) asSymbol
+		with: index
+		with: value value
+]
+
 { #category : 'emitting code' }
 FFIConstantHandleType >> emitReturnArgument: builder context: aContext [
 	self loader

@@ -30,6 +30,22 @@ FFITypeArrayType >> arrayClassName [
 ]
 
 { #category : 'private' }
+FFITypeArrayType >> basicHandle: aHandle at: index [
+	"The array is embedded. Answer a copy, as the generated accessors do"
+	^ self objectClass fromHandle: (aHandle copyFrom: index to: index + self externalTypeSize - 1)
+]
+
+{ #category : 'private' }
+FFITypeArrayType >> basicHandle: aHandle at: index put: value [
+	aHandle
+		replaceFrom: index
+		to: index + self externalTypeSize - 1
+		with: value getHandle
+		startingAt: 1.
+	^ value
+]
+
+{ #category : 'private' }
 FFITypeArrayType >> externalTypeAlignment [
 	^ self objectClass type typeAlignment
 ]

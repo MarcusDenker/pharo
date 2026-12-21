@@ -14,9 +14,22 @@ Class {
 
 { #category : 'instance creation' }
 FixedLayout class >> extending: superLayout scope: aScope host: aClass [
-	^ (superLayout extend: aScope)
-		host: aClass;
-		yourself
+	"FixedLayout is the default: the layout of the superclass decides which layout to use.
+	A subclass of FixedLayout is used only if the class definition asks for it, so take it"
+
+	| newLayout |
+	newLayout := self == FixedLayout
+		             ifTrue: [ superLayout extend: aScope ]
+		             ifFalse: [ superLayout extend: aScope withFixedLayout: self ].
+	^ newLayout
+		  host: aClass;
+		  yourself
+]
+
+{ #category : 'extending' }
+FixedLayout >> extend: aScope withFixedLayout: aLayoutClass [
+
+	^ aLayoutClass new slotScope: aScope
 ]
 
 { #category : 'format' }

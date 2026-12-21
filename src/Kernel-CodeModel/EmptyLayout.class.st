@@ -24,6 +24,12 @@ EmptyLayout >> extend: someSlots [
 ]
 
 { #category : 'extending' }
+EmptyLayout >> extend: aScope withFixedLayout: aLayoutClass [
+
+	^ aLayoutClass new slotScope: aScope
+]
+
+{ #category : 'extending' }
 EmptyLayout >> extendByte [
 	^ ByteLayout new
 ]

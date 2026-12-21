@@ -58,6 +58,16 @@ ObjectLayout >> extend: aScope [
 ]
 
 { #category : 'extending' }
+ObjectLayout >> extend: aScope withFixedLayout: aLayoutClass [
+	"Only classes with a fixed layout can be extended with a user defined fixed layout"
+
+	IncompatibleLayoutConflict new
+		layout: self;
+		subType: aLayoutClass name;
+		signal
+]
+
+{ #category : 'extending' }
 ObjectLayout >> extendByte [
 	self hasFields ifTrue: [
 		IncompatibleLayoutConflict new

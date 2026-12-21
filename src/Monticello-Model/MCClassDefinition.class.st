@@ -258,6 +258,13 @@ MCClassDefinition >> hasTraitComposition [
 	^self traitCompositionString ~= '{}'
 ]
 
+{ #category : 'testing' }
+MCClassDefinition >> hasUserDefinedLayout [
+
+	^ type isNotNil and: [
+		  (#( normal words variable bytes weak compiledMethod immediate ephemeron DoubleByteLayout DoubleWordLayout ) includes: type) not ]
+]
+
 { #category : 'comparing' }
 MCClassDefinition >> hash [
 
@@ -340,8 +347,8 @@ MCClassDefinition >> layoutClassName [
 	type = #ephemeron ifTrue: [ ^ #EphemeronLayout ].
 	type = #DoubleByteLayout ifTrue: [ ^ #DoubleByteLayout ].
 	type = #DoubleWordLayout ifTrue: [ ^ #DoubleWordLayout ].
-	"To support user defined layouts (load them as normal classes), we just return the default"
-	^ #FixedLayout
+	"user defined layouts are encoded with the name of the layout class"
+	^ type
 ]
 
 { #category : 'installing' }
@@ -504,9 +511,14 @@ MCClassDefinition >> provisions [
 { #category : 'comparing' }
 MCClassDefinition >> requirements [
 
-	^ (superclassName = #nil or: [ superclassName asString beginsWith: 'AnObsolete' ])
-		  ifTrue: [ self poolDictionaries ]
-		  ifFalse: [ { superclassName } , self poolDictionaries ]
+	| requirements |
+	requirements := (superclassName = #nil or: [ superclassName asString beginsWith: 'AnObsolete' ])
+		                ifTrue: [ self poolDictionaries ]
+		                ifFalse: [ { superclassName } , self poolDictionaries ].
+	"a user defined layout class has to be loaded before the classes that use it"
+	^ self hasUserDefinedLayout
+		  ifTrue: [ requirements , { self layoutClassName } ]
+		  ifFalse: [ requirements ]
 ]
 
 { #category : 'accessing' }

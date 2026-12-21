@@ -70,5 +70,5 @@ MCClassDefinition >> ring2LayoutType [
 			   (#normal -> RGFixedLayout).
 			   (#weak -> RGWeakLayout).
 			   (#DoubleByteLayout -> RGDoubleByteLayout).
-			   (#DoubleWordLayout -> RGDoubleWordLayout) }) at: self type
+			   (#DoubleWordLayout -> RGDoubleWordLayout) }) at: self type ifAbsent: [ RGFixedLayout ] "user defined layouts"
 ]

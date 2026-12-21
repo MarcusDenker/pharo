@@ -49,7 +49,8 @@ FluidClassDefinitionPrinter >> classDefinitionString [
 			  ifNil: [ s nextPutAll: 'nil' ].
 
 		  self msgAndClassNameOn: s.
-		  forClass classLayout isFixedLayout
+		  "FixedLayout is the default, but user defined subclasses of it have to be printed"
+		  forClass classLayout class == FixedLayout
 				ifFalse: [ self layoutOn: s ].
 
 			self class customizers do: [ :customizer | customizer fluidClassDefinitionFor: forClass on: s ].

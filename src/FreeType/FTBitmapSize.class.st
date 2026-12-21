@@ -56,7 +56,7 @@ FTBitmapSize >> size [
 { #category : 'accessing - structure variables' }
 FTBitmapSize >> size: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_SIZE put: anObject
+	handle platformLongAt: OFFSET_SIZE put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -80,7 +80,7 @@ FTBitmapSize >> x_ppem [
 { #category : 'accessing - structure variables' }
 FTBitmapSize >> x_ppem: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_X_PPEM put: anObject
+	handle platformLongAt: OFFSET_X_PPEM put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -92,5 +92,5 @@ FTBitmapSize >> y_ppem [
 { #category : 'accessing - structure variables' }
 FTBitmapSize >> y_ppem: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_Y_PPEM put: anObject
+	handle platformLongAt: OFFSET_Y_PPEM put: anObject
 ]

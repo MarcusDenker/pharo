@@ -108,7 +108,7 @@ FFIExternalEnumerationType >> offsetReadFieldAt: offsetVariableName [
 { #category : 'emitting code' }
 FFIExternalEnumerationType >> offsetWriteFieldAt: offsetVariableName with: valueName [
 	^ String streamContents: [ :stream |
-		stream << 'handle ' << self externalType atomicSelector << ' ' << offsetVariableName << ' put: anObject value' ]
+		stream << 'handle ' << self externalType atomicSelector << ' ' << offsetVariableName << ' put: ' << valueName << ' value' ]
 ]
 
 { #category : 'emitting code' }
@@ -148,5 +148,5 @@ FFIExternalEnumerationType >> tfExternalType [
 { #category : 'emitting code' }
 FFIExternalEnumerationType >> writeFieldAt: byteOffset with: valueName [
 	^ String streamContents: [ :stream |
-		stream << 'handle ' << self externalType atomicSelector << ' ' << byteOffset asString << ' put: anObject value' ]
+		stream << 'handle ' << self externalType atomicSelector << ' ' << byteOffset asString << ' put: ' << valueName << ' value' ]
 ]

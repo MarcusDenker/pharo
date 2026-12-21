@@ -96,7 +96,7 @@ FFITestStructure >> long [
 { #category : 'accessing - structure variables' }
 FFITestStructure >> long: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_LONG put: anObject
+	handle platformLongAt: OFFSET_LONG put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -120,7 +120,7 @@ FFITestStructure >> size_t [
 { #category : 'accessing - structure variables' }
 FFITestStructure >> size_t: anObject [
 	"This method was automatically generated"
-	^handle platformSizeTAt: OFFSET_SIZE_T put: anObject
+	handle platformSizeTAt: OFFSET_SIZE_T put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -132,5 +132,5 @@ FFITestStructure >> ulong [
 { #category : 'accessing - structure variables' }
 FFITestStructure >> ulong: anObject [
 	"This method was automatically generated"
-	^handle platformUnsignedLongAt: OFFSET_ULONG put: anObject
+	handle platformUnsignedLongAt: OFFSET_ULONG put: anObject
 ]

@@ -342,3 +342,20 @@ FFITypesTest >> unsigned8ByteNumbers [
 		18446744073709551615
  	}
 ]
+
+{ #category : 'tests' }
+FFITypesTest >> testWriteFieldUsesValueName [
+	"The generated code has to use the given name for the value. It does not return: a setter answers the receiver"
+
+	| types |
+	types := #( #int #long #ulong #size_t FFIUBit #float #'void *' #FFICallback #FFITestEnumeration #FFIConstantHandle #FFITestStructure )
+		         collect: [ :typeName | FFIExternalType resolveType: typeName ].
+	types := types copyWith: (FFITypeArrayType objectClass: (FFIArray newArrayTypeOf: #char size: 5)).
+
+	types do: [ :type |
+		{ (type offsetWriteFieldAt: 'OFFSET_X' with: 'aValue').
+		  (type writeFieldAt: 1 with: 'aValue') } do: [ :code |
+			self assert: (code includesSubstring: 'aValue').
+			self deny: (code includesSubstring: 'anObject').
+			self deny: (code beginsWith: '^') ] ]
+]

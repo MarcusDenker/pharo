@@ -41,7 +41,7 @@ CairoGlyph >> index [
 { #category : 'accessing - structure variables' }
 CairoGlyph >> index: anObject [
 	"This method was automatically generated"
-	^handle platformUnsignedLongAt: OFFSET_INDEX put: anObject
+	handle platformUnsignedLongAt: OFFSET_INDEX put: anObject
 ]
 
 { #category : 'accessing - structure variables' }

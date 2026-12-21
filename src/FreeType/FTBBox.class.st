@@ -40,7 +40,7 @@ FTBBox >> xMax [
 { #category : 'accessing - structure variables' }
 FTBBox >> xMax: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_XMAX put: anObject
+	handle platformLongAt: OFFSET_XMAX put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -52,7 +52,7 @@ FTBBox >> xMin [
 { #category : 'accessing - structure variables' }
 FTBBox >> xMin: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_XMIN put: anObject
+	handle platformLongAt: OFFSET_XMIN put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -64,7 +64,7 @@ FTBBox >> yMax [
 { #category : 'accessing - structure variables' }
 FTBBox >> yMax: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_YMAX put: anObject
+	handle platformLongAt: OFFSET_YMAX put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -76,5 +76,5 @@ FTBBox >> yMin [
 { #category : 'accessing - structure variables' }
 FTBBox >> yMin: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_YMIN put: anObject
+	handle platformLongAt: OFFSET_YMIN put: anObject
 ]

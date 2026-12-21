@@ -40,7 +40,7 @@ FTMatrix >> xx [
 { #category : 'accessing - structure variables' }
 FTMatrix >> xx: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_XX put: anObject
+	handle platformLongAt: OFFSET_XX put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -52,7 +52,7 @@ FTMatrix >> xy [
 { #category : 'accessing - structure variables' }
 FTMatrix >> xy: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_XY put: anObject
+	handle platformLongAt: OFFSET_XY put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -64,7 +64,7 @@ FTMatrix >> yx [
 { #category : 'accessing - structure variables' }
 FTMatrix >> yx: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_YX put: anObject
+	handle platformLongAt: OFFSET_YX put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -76,5 +76,5 @@ FTMatrix >> yy [
 { #category : 'accessing - structure variables' }
 FTMatrix >> yy: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_YY put: anObject
+	handle platformLongAt: OFFSET_YY put: anObject
 ]

@@ -62,5 +62,5 @@ FFITestNestingStructure >> two [
 { #category : 'accessing - structure variables' }
 FFITestNestingStructure >> two: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_TWO put: anObject
+	handle platformLongAt: OFFSET_TWO put: anObject
 ]

@@ -71,7 +71,9 @@ FFITypeArrayType >> offsetWriteFieldAt: offsetVariableName with: valueName [
 			nextPutAll: offsetVariableName;
 			nextPutAll: ' to: ';
 			nextPutAll: (offsetVariableName, ' + ', (self externalTypeSize - 1) asString);
-			nextPutAll: ' with: anObject getHandle startingAt: 1' ]
+			nextPutAll: ' with: ';
+			nextPutAll: valueName;
+			nextPutAll: ' getHandle startingAt: 1' ]
 ]
 
 { #category : 'emitting code' }
@@ -109,5 +111,7 @@ FFITypeArrayType >> writeFieldAt: byteOffset with: valueName [
 			print: byteOffset;
 			nextPutAll: ' to: ';
 			print: byteOffset + self externalTypeSize - 1;
-			nextPutAll: ' with: anObject getHandle startingAt: 1' ]
+			nextPutAll: ' with: ';
+			nextPutAll: valueName;
+			nextPutAll: ' getHandle startingAt: 1' ]
 ]

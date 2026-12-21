@@ -89,7 +89,7 @@ FFITestPackedStructure >> long [
 { #category : 'accessing - structure variables' }
 FFITestPackedStructure >> long: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_LONG put: anObject
+	handle platformLongAt: OFFSET_LONG put: anObject
 ]
 
 { #category : 'accessing - structure variables' }

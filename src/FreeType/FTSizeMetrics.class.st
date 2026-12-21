@@ -50,7 +50,7 @@ FTSizeMetrics >> ascender [
 { #category : 'accessing - structure variables' }
 FTSizeMetrics >> ascender: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_ASCENDER put: anObject
+	handle platformLongAt: OFFSET_ASCENDER put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -62,7 +62,7 @@ FTSizeMetrics >> descender [
 { #category : 'accessing - structure variables' }
 FTSizeMetrics >> descender: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_DESCENDER put: anObject
+	handle platformLongAt: OFFSET_DESCENDER put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -74,7 +74,7 @@ FTSizeMetrics >> height [
 { #category : 'accessing - structure variables' }
 FTSizeMetrics >> height: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_HEIGHT put: anObject
+	handle platformLongAt: OFFSET_HEIGHT put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -86,7 +86,7 @@ FTSizeMetrics >> max_advance [
 { #category : 'accessing - structure variables' }
 FTSizeMetrics >> max_advance: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_MAX_ADVANCE put: anObject
+	handle platformLongAt: OFFSET_MAX_ADVANCE put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -110,7 +110,7 @@ FTSizeMetrics >> x_scale [
 { #category : 'accessing - structure variables' }
 FTSizeMetrics >> x_scale: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_X_SCALE put: anObject
+	handle platformLongAt: OFFSET_X_SCALE put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -134,5 +134,5 @@ FTSizeMetrics >> y_scale [
 { #category : 'accessing - structure variables' }
 FTSizeMetrics >> y_scale: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_Y_SCALE put: anObject
+	handle platformLongAt: OFFSET_Y_SCALE put: anObject
 ]

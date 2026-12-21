@@ -144,7 +144,7 @@ FTGlyphSlotRec >> control_len [
 { #category : 'accessing - structure variables' }
 FTGlyphSlotRec >> control_len: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_CONTROL_LEN put: anObject
+	handle platformLongAt: OFFSET_CONTROL_LEN put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -168,7 +168,7 @@ FTGlyphSlotRec >> format [
 { #category : 'accessing - structure variables' }
 FTGlyphSlotRec >> format: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_FORMAT put: anObject
+	handle platformLongAt: OFFSET_FORMAT put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -216,7 +216,7 @@ FTGlyphSlotRec >> linearHoriAdvance [
 { #category : 'accessing - structure variables' }
 FTGlyphSlotRec >> linearHoriAdvance: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_LINEARHORIADVANCE put: anObject
+	handle platformLongAt: OFFSET_LINEARHORIADVANCE put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -228,7 +228,7 @@ FTGlyphSlotRec >> linearVertAdvance [
 { #category : 'accessing - structure variables' }
 FTGlyphSlotRec >> linearVertAdvance: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_LINEARVERTADVANCE put: anObject
+	handle platformLongAt: OFFSET_LINEARVERTADVANCE put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -240,7 +240,7 @@ FTGlyphSlotRec >> lsb_delta [
 { #category : 'accessing - structure variables' }
 FTGlyphSlotRec >> lsb_delta: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_LSB_DELTA put: anObject
+	handle platformLongAt: OFFSET_LSB_DELTA put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -324,7 +324,7 @@ FTGlyphSlotRec >> rsb_delta [
 { #category : 'accessing - structure variables' }
 FTGlyphSlotRec >> rsb_delta: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_RSB_DELTA put: anObject
+	handle platformLongAt: OFFSET_RSB_DELTA put: anObject
 ]
 
 { #category : 'accessing - structure variables' }

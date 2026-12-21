@@ -40,13 +40,8 @@ FFIExternalStructureFieldParser >> parseFields: fields structure: structClass [
 			fieldName isSymbol ifFalse: [ self error: 'invalid field name'].
 			(fieldSpec fieldNames includes: fieldName) ifTrue: [ self error: 'duplicate field name' ].
 
-			"align := type typeSize min: byteAlign." "if byte align == 1, struct is packed"
-			"add padding between fields, if needed"
-			"self sizeAlignedTo: align with: type."
-
 			fieldSpec addField: fieldName type: type.
 		] ifFalse: [
-			self flag: 'ToDO: Remove the ordered dictionary.'.
 			fieldSpec addField: anonFieldCount type: type.
 			anonFieldCount := anonFieldCount + 1.
 		].

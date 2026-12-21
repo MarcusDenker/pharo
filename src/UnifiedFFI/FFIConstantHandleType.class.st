@@ -60,7 +60,7 @@ FFIConstantHandleType >> offsetReadHandleAt: offsetVariableName [
 { #category : 'emitting code' }
 FFIConstantHandleType >> offsetWriteFieldAt: offsetVariableName with: valueName [
 	^ String streamContents: [ :stream |
-		stream << 'handle ' << self externalType atomicSelector << ' ' << offsetVariableName << ' put: anObject value' ]
+		stream << 'handle ' << self externalType atomicSelector << ' ' << offsetVariableName << ' put: ' << valueName << ' value' ]
 ]
 
 { #category : 'emitting code' }
@@ -84,5 +84,5 @@ FFIConstantHandleType >> readHandleAt: byteOffset [
 { #category : 'emitting code' }
 FFIConstantHandleType >> writeFieldAt: byteOffset with: valueName [
 	^ String streamContents: [ :stream |
-		stream << 'handle ' << self externalType atomicSelector << ' ' << byteOffset asString << ' put: anObject value' ]
+		stream << 'handle ' << self externalType atomicSelector << ' ' << byteOffset asString << ' put: ' << valueName << ' value' ]
 ]

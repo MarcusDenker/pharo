@@ -23,6 +23,6 @@ FFIExternalUnionTest >> testUnionAccess [
 	self assert: union float ~= 0.
 	self assert: union double ~= 0.
 
-	self flag: #pharoTodo	"This is not yet implemented"
-	"struct int64: 123456789101112."
+	union int64: 123456789101112.
+	self assert: union int64 equals: 123456789101112
 ]

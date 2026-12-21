@@ -79,7 +79,7 @@ FFIUBit >> offsetWriteFieldAt: offsetVariableName with: valueName [
 
 	^ String streamContents: [ :stream |
 		stream
-			<< '^handle ' << self emitSelector << ': ' << offsetVariableName
+			<< 'handle ' << self emitSelector << ': ' << offsetVariableName
 			<< ' put: ' << valueName ]
 ]
 
@@ -114,6 +114,6 @@ FFIUBit >> writeFieldAt: byteOffset with: valueName [
 
 	^ String streamContents: [ :stream |
 		stream
-			<< '^handle ' << self emitSelector << ': ' << byteOffset asString
+			<< 'handle ' << self emitSelector << ': ' << byteOffset asString
 			<< ' put: ' << valueName ]
 ]

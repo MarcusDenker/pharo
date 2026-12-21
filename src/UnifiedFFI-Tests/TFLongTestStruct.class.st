@@ -83,7 +83,7 @@ TFLongTestStruct >> d [
 { #category : 'accessing - structure variables' }
 TFLongTestStruct >> d: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_D put: anObject
+	handle platformLongAt: OFFSET_D put: anObject
 ]
 
 { #category : 'accessing - structure variables' }

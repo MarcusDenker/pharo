@@ -68,8 +68,8 @@ FFICallbackType >> offsetWriteFieldAt: offsetVariableName with: valueName [
 		stream
 			<< 'handle ' << cr
 			<< tab << tab << 'pointerAt: ' << offsetVariableName << cr
-			<< tab << tab << 'put: (anObject ' << cr
-			<< tab << tab << tab << 'ifNotNil: [ anObject thunk asExternalAddress ]' << cr
+			<< tab << tab << 'put: (' << valueName << ' ' << cr
+			<< tab << tab << tab << 'ifNotNil: [ ' << valueName << ' thunk asExternalAddress ]' << cr
 			<< tab << tab << tab << 'ifNil: [ ExternalAddress null ])' ]
 ]
 
@@ -82,5 +82,5 @@ FFICallbackType >> readFieldAt: byteOffset [
 { #category : 'emitting code' }
 FFICallbackType >> writeFieldAt: byteOffset with: valueName [
 	^ String streamContents: [ :stream |
-		stream << 'handle pointerAt: ' << byteOffset asString << ' put: (ExternalAddress fromAddress: anObject thunk address)' ]
+		stream << 'handle pointerAt: ' << byteOffset asString << ' put: (ExternalAddress fromAddress: ' << valueName << ' thunk address)' ]
 ]

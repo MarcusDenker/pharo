@@ -81,7 +81,7 @@ FFITestUnion >> long [
 { #category : 'accessing - structure variables' }
 FFITestUnion >> long: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: 1 put: anObject
+	handle platformLongAt: 1 put: anObject
 ]
 
 { #category : 'accessing - structure variables' }

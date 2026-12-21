@@ -217,7 +217,7 @@ FTFaceRec >> face_flags [
 { #category : 'accessing - structure variables' }
 FTFaceRec >> face_flags: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_FACE_FLAGS put: anObject
+	handle platformLongAt: OFFSET_FACE_FLAGS put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -229,7 +229,7 @@ FTFaceRec >> face_index [
 { #category : 'accessing - structure variables' }
 FTFaceRec >> face_index: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_FACE_INDEX put: anObject
+	handle platformLongAt: OFFSET_FACE_INDEX put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -349,7 +349,7 @@ FTFaceRec >> num_faces [
 { #category : 'accessing - structure variables' }
 FTFaceRec >> num_faces: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_NUM_FACES put: anObject
+	handle platformLongAt: OFFSET_NUM_FACES put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -373,7 +373,7 @@ FTFaceRec >> num_glyphs [
 { #category : 'accessing - structure variables' }
 FTFaceRec >> num_glyphs: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_NUM_GLYPHS put: anObject
+	handle platformLongAt: OFFSET_NUM_GLYPHS put: anObject
 ]
 
 { #category : 'accessing - structure variables' }
@@ -421,7 +421,7 @@ FTFaceRec >> style_flags [
 { #category : 'accessing - structure variables' }
 FTFaceRec >> style_flags: anObject [
 	"This method was automatically generated"
-	^handle platformLongAt: OFFSET_STYLE_FLAGS put: anObject
+	handle platformLongAt: OFFSET_STYLE_FLAGS put: anObject
 ]
 
 { #category : 'accessing - structure variables' }

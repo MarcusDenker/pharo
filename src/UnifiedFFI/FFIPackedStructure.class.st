@@ -32,7 +32,6 @@ FFIPackedStructure class >> compileFields: specArray withAccessors: aSymbol [
 	compiledSpec := {ExternalType pointerSpec}.
 	"Now I can reconsider it"
 	compiledSpec := fieldSpec compileSpec copyWithFirst: (offset bitOr: FFIFlagStructure).
-	ExternalType noticeModificationOf: self.
 	^ compiledSpec
 ]
 
